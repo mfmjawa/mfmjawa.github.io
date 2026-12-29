@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Dashboard — Assoc. Prof. Ir. Ts. Gs. Dr. Mohamad Farid Misnan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .print-break-inside-avoid { break-inside: avoid; }
+      .card-shadow { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- Top Control Bar -->
+  <header class="no-print sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div id="nav-initials" class="w-9 h-9 rounded-lg bg-brand-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">
+          MF
+        </div>
+        <div>
+          <span class="font-semibold text-sm block leading-tight">Dr. Mohamad Farid Misnan</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">UiTM Expert & Engineering Dashboard</span>
+        </div>
+      </div>
+
+      <!-- Quick View Filter Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+        <button onclick="setSectionFilter('all')" data-tab="all" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">Overview</button>
+        <button onclick="setSectionFilter('gallery')" data-tab="gallery" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">Achievements & Photos</button>
+        <button onclick="setSectionFilter('experience')" data-tab="experience" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">Career</button>
+        <button onclick="setSectionFilter('projects')" data-tab="projects" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">Projects & Pubs</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" title="Toggle Dark Mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-medium shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Export PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <!-- Profile Hero Card with Portrait -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 card-shadow shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 max-w-3xl">
+          <!-- Profile Avatar -->
+          <div class="relative shrink-0">
+            <img id="profile-avatar"
+              src="https://mfmjawa.github.io/farid-half-corporate.png"
+              onerror="handleAvatarError(this)"
+              alt="Assoc. Prof. Ir. Ts. Gs. Dr. Mohamad Farid Bin Misnan"
+              class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover object-top border-2 border-brand-500/30 shadow-md bg-slate-100 dark:bg-slate-800" />
+            <div id="avatar-fallback" class="hidden w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-brand-600 text-white font-bold text-3xl items-center justify-center shadow-md">
+              MF
+            </div>
+            <span class="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-brand-600 text-white text-[10px] font-bold shadow">
+              ACPE • Ir.
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="profile-status"></span>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 border border-brand-200/70 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-medium">
+                Ir. • Ts. • Gs. • ACPE • PhD
+              </span>
+            </div>
+            <div>
+              <h1 id="profile-name" class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white"></h1>
+              <p id="profile-title" class="text-sm sm:text-base text-brand-600 dark:text-brand-400 font-medium mt-0.5"></p>
+            </div>
+            <p id="profile-summary" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Contact & Researcher IDs Grid -->
+        <div id="contact-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 lg:min-w-[270px]"></div>
+      </div>
+    </section>
+
+    <!-- KPI Metrics Row -->
+    <section id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- Achievements & Activities Photo Gallery -->
+    <section id="section-gallery" class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 card-shadow shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Achievements & Activities Showcase</h2>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">Competitions, ministerial site visits, international hydrogen EV collaborations & recognitions</p>
+        </div>
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <div id="gallery-filters" class="flex flex-wrap gap-1.5"></div>
+          <button onclick="openAddPhotoModal()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
+            + Add Photo
+          </button>
+        </div>
+      </div>
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Main Bento Grid -->
+    <div id="main-bento" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column (Research Domains, Technical Stack, Qualifications) -->
+      <aside class="lg:col-span-4 space-y-6">
+        
+        <!-- Expertise Radar / Bar Chart -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 card-shadow shadow-sm print-break-inside-avoid">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Research & Engineering Focus</h2>
+            <select id="chartTypeSelect" onchange="renderSkillsChart()" class="no-print text-xs bg-slate-100 dark:bg-slate-800 border-0 rounded-md px-2 py-1 text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-brand-500">
+              <option value="radar">Radar View</option>
+              <option value="bar">Bar View</option>
+            </select>
+          </div>
+          <div class="h-64 relative">
+            <canvas id="skillsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Core Competencies & Technologies -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 card-shadow shadow-sm print-break-inside-avoid">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Specializations & Stack</h2>
+          <div id="skills-tags" class="space-y-4"></div>
+        </div>
+
+        <!-- Education & Professional Registrations -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 card-shadow shadow-sm print-break-inside-avoid">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Education & Credentials</h2>
+          <div id="education-list" class="space-y-4"></div>
+        </div>
+
+      </aside>
+
+      <!-- Right Column (Output Chart, Experience Timeline, Projects & Publications) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Academic & R&D Output Breakdown Chart -->
+        <div id="section-overview-chart" class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 card-shadow shadow-sm print-break-inside-avoid">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Research & Innovation Portfolio</h2>
+              <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">Breakdown of publications, grants, consultations, and supervisions (UiTM Expert)</p>
+            </div>
+          </div>
+          <div class="h-52 relative">
+            <canvas id="portfolioChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Career & Leadership Timeline -->
+        <section id="section-experience" class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 card-shadow shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Career & Leadership Timeline</h2>
+            <div id="exp-filters" class="no-print flex flex-wrap gap-1.5"></div>
+          </div>
+          <div id="experience-list" class="relative space-y-6 before:absolute before:inset-0 before:ml-3.5 before:h-full before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800"></div>
+        </section>
+
+        <!-- Featured Projects & Community Impact -->
+        <section id="section-projects" class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 card-shadow shadow-sm space-y-6">
+          <div>
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Flagship Projects & Innovation</h2>
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Selected Recent Publications (2022–2026)</h2>
+            <div id="publications-list" class="space-y-3"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal for Viewing Achievement Photos -->
+  <div id="lightbox-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl" onclick="event.stopPropagation()">
+      <div id="lightbox-media" class="bg-slate-100 dark:bg-slate-800 max-h-[60vh] overflow-hidden flex items-center justify-center"></div>
+      <div class="p-6 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span id="lightbox-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-300"></span>
+          <span id="lightbox-date" class="text-xs text-slate-400"></span>
+        </div>
+        <h3 id="lightbox-title" class="text-lg font-bold text-slate-900 dark:text-white"></h3>
+        <p id="lightbox-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div class="pt-3 flex justify-end">
+          <button onclick="document.getElementById('lightbox-modal').classList.add('hidden')" class="px-4 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Activity / Photo Modal -->
+  <div id="add-photo-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Add Achievement / Activity Photo</h3>
+        <button onclick="closeAddPhotoModal()" class="text-slate-400 hover:text-slate-600">&times;</button>
+      </div>
+      <form onsubmit="handleAddActivity(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-medium mb-1">Title</label>
+          <input id="new-act-title" required placeholder="e.g., Gold Medal ITEX / Community Workshop" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-medium mb-1">Category</label>
+            <select id="new-act-cat" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              <option>Award & Competition</option>
+              <option>Community & MOSTI</option>
+              <option>Industry & R&D</option>
+              <option>Accreditation</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Date / Year</label>
+            <input id="new-act-date" required placeholder="e.g., Aug 2026" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Choose Image File (or paste URL below)</label>
+          <input id="new-act-file" type="file" accept="image/*" class="w-full text-xs" />
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Or Image URL</label>
+          <input id="new-act-url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Description</label>
+          <textarea id="new-act-desc" rows="2" required placeholder="Brief summary of achievement or activity..." class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddPhotoModal()" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 font-medium">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700">Add to Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CV DATA CONFIGURATION — Assoc. Prof. Ir. Ts. Gs. Dr. Mohamad Farid Misnan
+       ===================================================================== -->
+  <script>
+    const cvData = {
+      profile: {
+        initials: "MF",
+        avatarPrimary: "https://mfmjawa.github.io/farid-half-corporate.png",
+        avatarFallback: "https://prime.uitm.edu.my/researcher_pics/H5iJ1nrQ.jpg",
+        name: "Assoc. Prof. Ir. Ts. Gs. Dr. Mohamad Farid Bin Misnan",
+        title: "Associate Professor • Faculty of Electrical Engineering, UiTM",
+        status: "Universiti Teknologi MARA (UiTM) • Shah Alam",
+        summary: "Electrical Engineering scholar, ASEAN Chartered Professional Engineer (ACPE / Ir.), Professional Technologist (Ts.), and Professional Geospatialist (Gs.) with 5 years of industrial robotic automation experience and 10+ years in academia. Specializes in industrial automation, IoT sensory networks, unmanned vehicles, AI control systems, and hydrogen fuel cell electric vehicles (HFCEVs).",
+        contacts: [
+          { label: "Affiliation", value: "UiTM Shah Alam, Selangor", icon: "map" },
+          { label: "Official Email", value: "mohamadfarid@uitm.edu.my", href: "mailto:mohamadfarid@uitm.edu.my", icon: "mail" },
+          { label: "Personal Site", value: "mfmjawa.github.io", href: "https://mfmjawa.github.io", icon: "link" },
+          { label: "ORCID / Scholar", value: "0000-0002-7528-2079", href: "https://orcid.org/0000-0002-7528-2079", icon: "code" }
+        ]
+      },
+      kpis: [
+        { label: "Publications", value: "52", subtext: "35 Indexed • 17 Others", trend: "H-Index: 9 (GS)" },
+        { label: "Research Grants", value: "33", subtext: "30 Local • 3 International", trend: "Active PI & Lead" },
+        { label: "Consultations", value: "15", subtext: "13 Completed • 2 Appointed", trend: "Industry Linkages" },
+        { label: "Supervisions", value: "9", subtext: "7 PhD • 2 Master", trend: "1 PhD Completed" }
+      ],
+      gallery: [
+        {
+          title: "Silver Medal — 18th Malaysia FIRA RoboWorld Cup 2025",
+          category: "Award & Competition",
+          date: "June 2025",
+          badge: "2nd Place • National Robotics",
+          image: "https://news.uitm.edu.my/wp-content/uploads/2025/08/6260549248290507783.jpg",
+          gradient: "from-indigo-600 to-violet-700",
+          description: "Led the UiTM Eco Centric team (Faculty of Electrical Engineering & Smart Manufacturing Institute) to clinch the Silver Medal in the Urban Driving Autonomous Car Challenge at Politeknik Merlimau, Melaka."
+        },
+        {
+          title: "Flag-Off 'Pendekar' Hydrogen Fuel Cell Car (SEM 2024)",
+          category: "Industry & R&D",
+          date: "June – July 2024",
+          badge: "Shell Eco-Marathon Lombok",
+          image: "https://news.uitm.edu.my/wp-content/uploads/2024/06/111.jpg",
+          gradient: "from-emerald-600 to-teal-700",
+          description: "Domain Expert Advisor for UiTM Eco-Centric / Eco-Sprint's 'Pendekar' hydrogen fuel cell vehicle, flagged off by UiTM Vice-Chancellor for Shell Eco-Marathon Asia-Pacific & Middle East 2024 in Lombok, Indonesia."
+        },
+        {
+          title: "MOSTI Minister Visit — Solar & IoT Aquaponics (MyIS)",
+          category: "Community & MOSTI",
+          date: "July 2026",
+          badge: "MOSTI MyIS-24-1667",
+          image: "",
+          gradient: "from-sky-600 to-cyan-700",
+          description: "Hosted YB Datuk Chang Lih Kang (Minister of Science, Technology & Innovation) at Mukim Rantau, Pasir Panjang, Negeri Sembilan for the solar-powered IoT aquaponics project benefiting Persatuan Veteran JLJD."
+        },
+        {
+          title: "UITM-CDC H2 Truck — Shell Eco-Marathon 2025 (Doha)",
+          category: "Industry & R&D",
+          date: "Jan – Feb 2025",
+          badge: "International • Qatar",
+          image: "",
+          gradient: "from-blue-600 to-indigo-800",
+          description: "Renewed quadruple-helix partnership with CommerceDotCom (CDC) to develop the hydrogen-powered UITM-CDC H2 Truck competing in the Urban Concept category at SEM 2025 in Doha, Qatar."
+        },
+        {
+          title: "ASEAN Chartered Professional Engineer (ACPE) & Gs.",
+          category: "Accreditation",
+          date: "2025",
+          badge: "BEM & IGRSM",
+          image: "",
+          gradient: "from-amber-500 to-orange-600",
+          description: "Conferred ASEAN Chartered Professional Engineer (ACPE) recognition by the Board of Engineers Malaysia (Nov 2025), alongside Professional Engineer (Ir.) and Professional Geospatialist (Gs.) by IGRSM."
+        },
+        {
+          title: "Automated Kebun Komuniti & STEM Robotic Outreach",
+          category: "Community & MOSTI",
+          date: "2022 – 2025",
+          badge: "4-Star Community Rating",
+          image: "",
+          gradient: "from-teal-600 to-emerald-700",
+          description: "Delivered IoT-automated urban community farming projects (4-star rated) and Robotic-STEM school empowerment initiatives across Selangor, Johor, and Negeri Sembilan."
+        }
+      ],
+      skillProficiency: [
+        { name: "Automation & Robotics", score: 96 },
+        { name: "IoT & Sensory Systems", score: 94 },
+        { name: "Hydrogen Fuel Cell EV", score: 92 },
+        { name: "AI & Smart Control", score: 88 },
+        { name: "Unmanned Vehicles (UAV)", score: 86 },
+        { name: "Accreditation & Leadership", score: 93 }
+      ],
+      portfolioBreakdown: {
+        labels: ["Indexed Pubs", "Other Pubs", "Local Grants", "Intl Grants", "Consultations", "Postgrad Sup."],
+        values: [35, 17, 30, 3, 15, 9]
+      },
+      skillGroups: [
+        { category: "Engineering & Hardware", items: ["Industrial Automation", "Robotics", "Hydrogen Fuel Cell (HFCEV)", "ESP32 / Arduino", "UAV / Unmanned Systems", "Solar Energy & SoC Control"] },
+        { category: "Software, AI & Simulation", items: ["IoT Architecture", "Computer Vision / Object Detection", "LSTM / Machine Learning", "VR & Haptic Simulation", "Finite Element Modeling"] },
+        { category: "Governance & Accreditation", items: ["BEM / ACPE", "MQA Accreditation", "MBOT & IGRSM", "JPK / SKM Assessment", "Quadruple-Helix R&D"] }
+      ],
+      experience: [
+        {
+          role: "Associate Professor & Industry/Community Linkages",
+          company: "Universiti Teknologi MARA (UiTM)",
+          period: "Present",
+          location: "Shah Alam, Selangor (ICAN / College of Engineering)",
+          category: "Academia",
+          highlights: [
+            "Leads strategic industry, community, and alumni engagements (Jabatan Jaringan Industri, Komuniti & Alumni) alongside advanced electrical engineering R&D.",
+            "Principal Investigator for MOSTI MyIS Komuniti solar-powered IoT aquaponics deployment in Pasir Panjang, Negeri Sembilan (2026) with Royal Electrical and Mechanical Engineers (JLJD) veterans.",
+            "Collaborates internationally on automation and IoT engineering applications with partners in Indonesia, Iraq, and India."
+          ],
+          tags: ["Industry Linkages", "MOSTI MyIS", "IoT", "Solar Aquaponics"]
+        },
+        {
+          role: "Senior Lecturer & Domain Advisor (Eco-Centric / Eco-Sprint)",
+          company: "Universiti Teknologi MARA (UiTM)",
+          period: "2015 – Present",
+          location: "Shah Alam & Pasir Gudang Campus",
+          category: "Academia",
+          highlights: [
+            "Faculty member at School of Electrical Engineering, actively driving teaching, research, and accreditation across JPK, MBOT, and MQA frameworks.",
+            "Expert Advisor for UiTM Eco-Centric hydrogen fuel cell and autonomous teams: Silver Medal at FIRA RoboWorld Cup 2025, 'Pendekar' (SEM 2024 Lombok), and 'UITM-CDC H2 Truck' (SEM 2025 Doha).",
+            "Awarded 4-star community rating for automated Kebun Komuniti farming and multiple 3-star ratings for Robotic-STEM school outreach."
+          ],
+          tags: ["Hydrogen EV", "FIRA Robotics", "Shell Eco-Marathon", "STEM Outreach"]
+        },
+        {
+          role: "Robotic & Automation Design Engineer",
+          company: "Industrial Sector (Automation & Robotics)",
+          period: "~2009 – 2014 (5 Years)",
+          location: "Malaysia",
+          category: "Industry",
+          highlights: [
+            "Designed, configured, and commissioned industrial robotic and automated manufacturing systems prior to full-time academic leadership.",
+            "Applied practical control engineering, PLC/microcontroller integration, and sensor networks in industrial environments."
+          ],
+          tags: ["Industrial Robotics", "Automation Design", "Control Systems"]
+        }
+      ],
+      projects: [
+        {
+          title: "UITM-CDC H2 Truck & 'Pendekar' HFCEV",
+          metric: "SEM 2024 & 2025",
+          description: "Hydrogen fuel cell urban concept vehicles developed with CommerceDotCom (CDC) and Myrenergy for Shell Eco-Marathon in Lombok (2024) and Doha (2025).",
+          tags: ["Hydrogen Fuel Cell", "EV", "Quadruple-Helix"]
+        },
+        {
+          title: "Solar & IoT Integrated Aquaponics",
+          metric: "MOSTI MyIS Komuniti",
+          description: "Sustainable community agriculture & aquaculture system powered by renewable solar energy and real-time IoT monitoring in Pasir Panjang, Negeri Sembilan (2026).",
+          tags: ["Solar SoC", "IoT", "Food Security"]
+        },
+        {
+          title: "Autonomous River Trash Collector",
+          metric: "ML Object Detection",
+          description: "Automated aquatic waste collection and plastic bottle segregation prototype powered by machine learning-based computer vision.",
+          tags: ["Machine Learning", "Robotics", "Sustainability"]
+        },
+        {
+          title: "VR + Haptic Oil & Gas Safety Trainer",
+          metric: "Immersive Safety",
+          description: "Virtual reality simulation integrated with haptic feedback to enhance hazard visualization and outcome-based safety competency.",
+          tags: ["Virtual Reality", "Haptics", "Oil & Gas"]
+        }
+      ],
+      publications: [
+        {
+          title: "Adaptive Energy Balance Control System via State of Charge (SoC) for a Sustainable Solar-Powered Outdoor-Hydroponics in Tropical Islands",
+          venue: "IIUM Engineering Journal, Vol. 27(1)",
+          year: "2026"
+        },
+        {
+          title: "Implementing Immersive Virtual Reality with Haptic Feedback Technology to Enhance Operational Efficiency and Safety in the Oil and Gas Industry",
+          venue: "Jurnal Kejuruteraan UKM, Vol. 38(1)",
+          year: "2026"
+        },
+        {
+          title: "Development of Autonomous River Trash Collector System for Plastic Bottle Waste Segregation Using Machine Learning-Based Object Detection",
+          venue: "International Journal / Special Issue: Civil Engineering, Vol. 18(5)",
+          year: "2026"
+        },
+        {
+          title: "Conceptual Design of Smart Network Adaptive Traffic Light in Creating Low-Carbon City",
+          venue: "International Journal of Integrated Engineering, Vol. 15(6)",
+          year: "2023"
+        },
+        {
+          title: "Smart Sustainable Water Monitoring System via Internet of Things (IoT) for Water Retention Pond UiTM Cawangan Johor, Kampus Pasir Gudang",
+          venue: "Int. Journal of Sustainable Construction Engineering and Technology, Vol. 13(2)",
+          year: "2022"
+        }
+      ],
+      education: [
+        {
+          degree: "ACPE, Professional Engineer (Ir.), Ts. & Gs.",
+          school: "BEM / MBOT / IGRSM",
+          year: "2019 – 2025",
+          detail: "ASEAN Chartered Prof. Engineer (2025), Ir. (2025), Gs. (2025), Ts. (2019–2025), SKM Level 2 (2020)"
+        },
+        {
+          degree: "Ph.D. in Electrical Engineering (Robotic & Automation)",
+          school: "Universiti Teknologi MARA (UiTM)",
+          year: "2017 / 2018",
+          detail: "Doctoral research in Robotics, Automation & Electrical Engineering"
+        },
+        {
+          degree: "B.Eng. (Hons) in Electrical Engineering (First Class)",
+          school: "Universiti Teknologi MARA (UiTM)",
+          year: "2009",
+          detail: "First Class Honours • Thesis: Mobile Home Security Robot Communication"
+        }
+      ]
+    };
+
+    /* ================= RENDERING LOGIC ================= */
+    let skillsChartInstance = null;
+    let portfolioChartInstance = null;
+    let activeExpCategory = "All";
+    let activeGalleryCategory = "All";
+    let avatarTriedFallback = false;
+
+    function handleAvatarError(img) {
+      if (!avatarTriedFallback && cvData.profile.avatarFallback) {
+        avatarTriedFallback = true;
+        img.src = cvData.profile.avatarFallback;
+      } else {
+        img.classList.add("hidden");
+        const fb = document.getElementById("avatar-fallback");
+        fb.classList.remove("hidden");
+        fb.classList.add("flex");
+      }
+    }
+
+    const icons = {
+      map: `<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+      mail: `<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+      link: `<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
+      code: `<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>`
+    };
+
+    function initDashboard() {
+      document.getElementById("nav-initials").textContent = cvData.profile.initials;
+      document.getElementById("profile-status").textContent = cvData.profile.status;
+      document.getElementById("profile-name").textContent = cvData.profile.name;
+      document.getElementById("profile-title").textContent = cvData.profile.title;
+      document.getElementById("profile-summary").textContent = cvData.profile.summary;
+
+      document.getElementById("contact-grid").innerHTML = cvData.profile.contacts.map(c => {
+        const inner = `
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 hover:border-brand-500/40 transition">
+            ${icons[c.icon] || icons.link}
+            <div class="min-w-0">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">${c.label}</div>
+              <div class="text-xs font-medium text-slate-700 dark:text-slate-200 truncate">${c.value}</div>
+            </div>
+          </div>`;
+        return c.href ? `<a href="${c.href}" target="_blank" rel="noopener">${inner}</a>` : inner;
+      }).join("");
+
+      document.getElementById("kpi-grid").innerHTML = cvData.kpis.map(k => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 card-shadow shadow-sm print-break-inside-avoid">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${k.label}</span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-300">${k.trend}</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2 tracking-tight">${k.value}</div>
+          <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">${k.subtext}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("skills-tags").innerHTML = cvData.skillGroups.map(g => `
+        <div>
+          <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mb-2">${g.category}</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${g.items.map(item => `
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
+                ${item}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("education-list").innerHTML = cvData.education.map(ed => `
+        <div class="border-l-2 border-brand-500 pl-3.5 py-0.5">
+          <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">${ed.degree}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${ed.school} • ${ed.year}</div>
+          <div class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">${ed.detail}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("projects-grid").innerHTML = cvData.projects.map(p => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3 print-break-inside-avoid">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">${p.title}</h3>
+              <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
+                ${p.metric}
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${p.description}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${t}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("publications-list").innerHTML = cvData.publications.map(pub => `
+        <div class="flex items-start justify-between gap-4 p-3 rounded-xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 print-break-inside-avoid">
+          <div>
+            <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-snug">${pub.title}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">${pub.venue}</div>
+          </div>
+          <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-300">${pub.year}</span>
+        </div>
+      `).join("");
+
+      renderGalleryFilters();
+      renderGallery();
+      renderExpFilters();
+      renderExperience();
+      renderSkillsChart();
+      renderPortfolioChart();
+    }
+
+    function renderGalleryFilters() {
+      const categories = ["All", ...new Set(cvData.gallery.map(g => g.category))];
+      document.getElementById("gallery-filters").innerHTML = categories.map(cat => `
+        <button onclick="filterGallery('${cat}')" class="px-2.5 py-1 rounded-md text-xs font-medium transition ${
+          activeGalleryCategory === cat
+            ? 'bg-brand-600 text-white shadow-sm'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }">${cat}</button>
+      `).join("");
+    }
+
+    function filterGallery(cat) {
+      activeGalleryCategory = cat;
+      renderGalleryFilters();
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const items = activeGalleryCategory === "All"
+        ? cvData.gallery
+        : cvData.gallery.filter(g => g.category === activeGalleryCategory);
+
+      document.getElementById("gallery-grid").innerHTML = items.map((item, idx) => {
+        const realIdx = cvData.gallery.indexOf(item);
+        const fallbackBanner = `
+          <div class="w-full h-full bg-gradient-to-br ${item.gradient || 'from-brand-600 to-indigo-800'} p-4 flex flex-col justify-between text-white">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-white/20 backdrop-blur-sm">${item.category}</span>
+              <svg class="w-5 h-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <div class="text-sm font-bold leading-snug">${item.badge}</div>
+          </div>`;
+
+        const mediaBlock = item.image
+          ? `<img src="${item.image}" alt="${item.title}"
+               onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackBanner)}')"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
+          : fallbackBanner;
+
+        return `
+          <div onclick="openLightbox(${realIdx})" class="group cursor-pointer rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:border-brand-500/50 hover:shadow-md transition flex flex-col print-break-inside-avoid">
+            <div class="relative h-44 w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+              ${mediaBlock}
+              <span class="absolute bottom-2 left-2 text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-900/75 text-white backdrop-blur-sm">
+                ${item.date}
+              </span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-semibold text-brand-600 dark:text-brand-400">${item.badge}</div>
+                <h3 class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5 line-clamp-2">${item.title}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">${item.description}</p>
+              </div>
+              <span class="no-print text-[11px] font-medium text-brand-600 dark:text-brand-400 group-hover:underline">View details &rarr;</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openLightbox(index) {
+      const item = cvData.gallery[index];
+      const media = document.getElementById("lightbox-media");
+      if (item.image) {
+        media.innerHTML = `<img src="${item.image}" alt="${item.title}" onerror="this.parentElement.innerHTML='<div class=\\'w-full py-16 text-center text-white font-bold text-lg bg-gradient-to-br ${item.gradient}\\'>${item.badge}</div>'" class="w-full max-h-[55vh] object-contain bg-slate-950" />`;
+      } else {
+        media.innerHTML = `<div class="w-full py-16 px-6 text-center text-white bg-gradient-to-br ${item.gradient || 'from-brand-600 to-indigo-800'}"><div class="text-xs uppercase tracking-widest opacity-80">${item.category}</div><div class="text-2xl font-bold mt-2">${item.badge}</div></div>`;
+      }
+      document.getElementById("lightbox-badge").textContent = item.badge;
+      document.getElementById("lightbox-date").textContent = item.date;
+      document.getElementById("lightbox-title").textContent = item.title;
+      document.getElementById("lightbox-desc").textContent = item.description;
+      document.getElementById("lightbox-modal").classList.remove("hidden");
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === "lightbox-modal") {
+        document.getElementById("lightbox-modal").classList.add("hidden");
+      }
+    }
+
+    function openAddPhotoModal() {
+      document.getElementById("add-photo-modal").classList.remove("hidden");
+    }
+
+    function closeAddPhotoModal() {
+      document.getElementById("add-photo-modal").classList.add("hidden");
+    }
+
+    function handleAddActivity(e) {
+      e.preventDefault();
+      const title = document.getElementById("new-act-title").value.trim();
+      const category = document.getElementById("new-act-cat").value;
+      const date = document.getElementById("new-act-date").value.trim();
+      const desc = document.getElementById("new-act-desc").value.trim();
+      const urlInput = document.getElementById("new-act-url").value.trim();
+      const fileInput = document.getElementById("new-act-file");
+
+      const pushAndRender = (imgSrc) => {
+        cvData.gallery.unshift({
+          title,
+          category,
+          date,
+          badge: category,
+          image: imgSrc,
+          gradient: "from-brand-600 to-indigo-800",
+          description: desc
+        });
+        activeGalleryCategory = "All";
+        renderGalleryFilters();
+        renderGallery();
+        closeAddPhotoModal();
+        e.target.reset();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = ev => pushAndRender(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        pushAndRender(urlInput);
+      }
+    }
+
+    function renderExpFilters() {
+      const categories = ["All", ...new Set(cvData.experience.map(e => e.category))];
+      document.getElementById("exp-filters").innerHTML = categories.map(cat => `
+        <button onclick="filterExperience('${cat}')" class="px-2.5 py-1 rounded-md text-xs font-medium transition ${
+          activeExpCategory === cat
+            ? 'bg-brand-600 text-white shadow-sm'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }">${cat}</button>
+      `).join("");
+    }
+
+    function filterExperience(category) {
+      activeExpCategory = category;
+      renderExpFilters();
+      renderExperience();
+    }
+
+    function renderExperience() {
+      const filtered = activeExpCategory === "All"
+        ? cvData.experience
+        : cvData.experience.filter(e => e.category === activeExpCategory);
+
+      document.getElementById("experience-list").innerHTML = filtered.map(exp => `
+        <div class="relative pl-10 print-break-inside-avoid">
+          <div class="absolute left-1.5 top-1.5 w-4 h-4 rounded-full border-2 border-brand-600 bg-white dark:bg-slate-900"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white">${exp.role}</h3>
+              <div class="text-sm font-medium text-brand-600 dark:text-brand-400">${exp.company} <span class="text-slate-400 font-normal">• ${exp.location}</span></div>
+            </div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 w-fit">
+              ${exp.period}
+            </span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+            ${exp.highlights.map(h => `<li class="leading-relaxed">${h}</li>`).join("")}
+          </ul>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            ${exp.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function getThemeColors() {
+      const isDark = document.documentElement.classList.contains("dark");
+      return {
+        text: isDark ? "#cbd5e1" : "#475569",
+        grid: isDark ? "rgba(148, 163, 184, 0.12)" : "rgba(148, 163, 184, 0.2)",
+        brand: "#6366f1",
+        brandFill: "rgba(99, 102, 241, 0.22)",
+        palette: ["#4f46e5", "#818cf8", "#10b981", "#34d399", "#f59e0b", "#06b6d4"]
+      };
+    }
+
+    function renderSkillsChart() {
+      const ctx = document.getElementById("skillsChart").getContext("2d");
+      const type = document.getElementById("chartTypeSelect").value;
+      const colors = getThemeColors();
+
+      if (skillsChartInstance) skillsChartInstance.destroy();
+
+      skillsChartInstance = new Chart(ctx, {
+        type: type,
+        data: {
+          labels: cvData.skillProficiency.map(s => s.name),
+          datasets: [{
+            label: "Focus & Expertise (%)",
+            data: cvData.skillProficiency.map(s => s.score),
+            backgroundColor: type === "radar" ? colors.brandFill : colors.brand,
+            borderColor: colors.brand,
+            borderWidth: 2,
+            borderRadius: type === "bar" ? 6 : 0,
+            pointBackgroundColor: colors.brand
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: type === "bar" ? "y" : "x",
+          plugins: { legend: { display: false } },
+          scales: type === "bar" ? {
+            x: { min: 0, max: 100, grid: { color: colors.grid }, ticks: { color: colors.text, font: { size: 11 } } },
+            y: { grid: { display: false }, ticks: { color: colors.text, font: { size: 10 } } }
+          } : {
+            r: {
+              min: 50, max: 100,
+              grid: { color: colors.grid },
+              angleLines: { color: colors.grid },
+              pointLabels: { color: colors.text, font: { size: 10 } },
+              ticks: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function renderPortfolioChart() {
+      const ctx = document.getElementById("portfolioChart").getContext("2d");
+      const colors = getThemeColors();
+
+      if (portfolioChartInstance) portfolioChartInstance.destroy();
+
+      portfolioChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: cvData.portfolioBreakdown.labels,
+          datasets: [{
+            label: "Count",
+            data: cvData.portfolioBreakdown.values,
+            backgroundColor: colors.palette,
+            borderRadius: 8,
+            maxBarThickness: 44
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: colors.text, font: { size: 11 } } },
+            y: { beginAtZero: true, grid: { color: colors.grid }, ticks: { color: colors.text, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function setSectionFilter(tab) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = `tab-btn px-3 py-1.5 rounded-md text-xs font-medium transition ${
+          isActive
+            ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm"
+            : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
+        }`;
+      });
+
+      const gallery = document.getElementById("section-gallery");
+      const bento = document.getElementById("main-bento");
+      const exp = document.getElementById("section-experience");
+      const proj = document.getElementById("section-projects");
+      const chart = document.getElementById("section-overview-chart");
+
+      gallery.classList.remove("hidden");
+      bento.classList.remove("hidden");
+      exp.classList.remove("hidden");
+      proj.classList.remove("hidden");
+      chart.classList.remove("hidden");
+
+      if (tab === "gallery") {
+        bento.classList.add("hidden");
+      } else if (tab === "experience") {
+        gallery.classList.add("hidden");
+        proj.classList.add("hidden");
+        chart.classList.add("hidden");
+      } else if (tab === "projects") {
+        gallery.classList.add("hidden");
+        exp.classList.add("hidden");
+        chart.classList.add("hidden");
+      }
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      renderSkillsChart();
+      renderPortfolioChart();
+    }
+
+    window.addEventListener("DOMContentLoaded", initDashboard);
+  </script>
+</body>
+</html>
